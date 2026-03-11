@@ -14,7 +14,7 @@ import { maxBytesForKind } from "../media/constants.js";
 import { extensionForMime } from "../media/mime.js";
 import { unlinkIfExists } from "../media/temp-files.js";
 import type { PollInput } from "../polls.js";
-import { loadWebMediaRaw } from "../web/media.js";
+import { loadWebMediaRaw } from "../media/web-media.js";
 import { resolveDiscordAccount } from "./accounts.js";
 import { rewriteDiscordKnownMentions } from "./mentions.js";
 import {

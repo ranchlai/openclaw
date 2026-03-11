@@ -55,7 +55,7 @@ import { executePluginCommand, matchPluginCommand } from "../../plugins/commands
 import type { ResolvedAgentRoute } from "../../routing/resolve-route.js";
 import { chunkItems } from "../../utils/chunk-items.js";
 import { withTimeout } from "../../utils/with-timeout.js";
-import { loadWebMedia } from "../../web/media.js";
+import { loadWebMedia } from "../../media/web-media.js";
 import { resolveDiscordMaxLinesPerMessage } from "../accounts.js";
 import { chunkDiscordTextWithMode } from "../chunk.js";
 import {

@@ -124,7 +124,6 @@ export default defineConfig({
         "src/entry.ts",
         "src/index.ts",
         "src/runtime.ts",
-        "src/channel-web.ts",
         "src/extensionAPI.ts",
         "src/logging.ts",
         "src/cli/**",

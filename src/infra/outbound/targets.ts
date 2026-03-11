@@ -19,7 +19,7 @@ import {
   isDeliverableMessageChannel,
   normalizeMessageChannel,
 } from "../../utils/message-channel.js";
-import { isWhatsAppGroupJid, normalizeWhatsAppTarget } from "../../whatsapp/normalize.js";
+
 import {
   normalizeDeliverableOutboundChannel,
   resolveOutboundChannelPlugin,
@@ -180,7 +180,7 @@ export function resolveOutboundTarget(params: {
     return {
       ok: false,
       error: new Error(
-        `Delivering to WebChat is not supported via \`${formatCliCommand("openclaw agent")}\`; use WhatsApp/Telegram or run with --deliver=false.`,
+        `Delivering to WebChat is not supported via \`${formatCliCommand("openclaw agent")}\`; use Telegram or run with --deliver=false.`,
       ),
     };
   }
@@ -409,14 +409,6 @@ function inferTelegramTargetChatType(to: string): ChatType | undefined {
   return chatType === "unknown" ? undefined : chatType;
 }
 
-function inferWhatsAppTargetChatType(to: string): ChatType | undefined {
-  const normalized = normalizeWhatsAppTarget(to);
-  if (!normalized) {
-    return undefined;
-  }
-  return isWhatsAppGroupJid(normalized) ? "group" : "direct";
-}
-
 function inferSignalTargetChatType(rawTo: string): ChatType | undefined {
   let to = rawTo.trim();
   if (!to) {
@@ -444,7 +436,6 @@ const HEARTBEAT_TARGET_CHAT_TYPE_INFERERS: Partial<
   discord: inferDiscordTargetChatType,
   slack: inferSlackTargetChatType,
   telegram: inferTelegramTargetChatType,
-  whatsapp: inferWhatsAppTargetChatType,
   signal: inferSignalTargetChatType,
 };
 

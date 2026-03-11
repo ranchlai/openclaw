@@ -13,7 +13,7 @@ import { extensionForMime } from "../../media/mime.js";
 import { readBooleanParam as readBooleanParamShared } from "../../plugin-sdk/boolean-param.js";
 import { parseSlackTarget } from "../../slack/targets.js";
 import { parseTelegramTarget } from "../../telegram/targets.js";
-import { loadWebMedia } from "../../web/media.js";
+import { loadWebMedia } from "../../media/web-media.js";
 
 export const readBooleanParam = readBooleanParamShared;
 
